@@ -65,6 +65,14 @@ jest.mock('expo-sqlite', () => ({
   })),
 }));
 
+// Mock expo-splash-screen
+jest.mock('expo-splash-screen', () => ({
+  preventAutoHideAsync: jest.fn(async () => true),
+  hideAsync: jest.fn(async () => undefined),
+  hide: jest.fn(),
+  setOptions: jest.fn(),
+}));
+
 // Mock expo-file-system
 jest.mock('expo-file-system', () => ({
   Paths: { cache: 'file:///cache/' },

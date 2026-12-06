@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { FlashList, type ListRenderItem } from '@shopify/flash-list';
+import { Image } from 'expo-image';
 import React, { useCallback, useMemo, useState } from 'react';
 import {
   Platform,
@@ -35,6 +36,8 @@ import type { BreedSectionListItem } from '../types/filter';
 import type { RootStackParamList } from '../types/navigation';
 
 type ListNavigationProp = NativeStackNavigationProp<RootStackParamList, 'BreedList'>;
+
+const HEADER_LOGO = require('../../assets/icon.png') as number;
 
 const FreshnessSubtitle: React.FC<{
   readonly countLabel: string;
@@ -190,15 +193,23 @@ const BreedListContent: React.FC = () => {
       <View style={styles.maxWidthContainer}>
         {/* Top App Header */}
         <View style={styles.header}>
-          <View style={styles.headerTitles}>
-            <Text style={[styles.title, { color: colors.textPrimary }]}>
-              Dog Breeds
-            </Text>
-            <FreshnessSubtitle
-              countLabel={countLabel}
-              lastSyncedAt={syncMetadata.lastSyncedAt}
-              color={colors.textSecondary}
+          <View style={styles.headerBrandRow}>
+            <Image
+              source={HEADER_LOGO}
+              contentFit="cover"
+              style={styles.headerLogo}
+              accessibilityLabel="Tripare Dog Breeds logo"
             />
+            <View style={styles.headerTitles}>
+              <Text style={[styles.title, { color: colors.textPrimary }]}>
+                Dog Breeds
+              </Text>
+              <FreshnessSubtitle
+                countLabel={countLabel}
+                lastSyncedAt={syncMetadata.lastSyncedAt}
+                color={colors.textSecondary}
+              />
+            </View>
           </View>
 
           <View style={styles.headerActions}>
@@ -391,6 +402,17 @@ const styles = StyleSheet.create({
     paddingTop: SPACING.md,
     paddingBottom: SPACING.sm,
     gap: SPACING.md,
+  },
+  headerBrandRow: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.sm,
+  },
+  headerLogo: {
+    width: 40,
+    height: 40,
+    borderRadius: 11,
   },
   headerTitles: {
     flex: 1,
