@@ -1,0 +1,23 @@
+appId: com.tripare.dogbreeds
+---
+- launchApp
+- assertVisible: "Dog Breeds"
+- assertVisible:
+    id: "breed-search-input"
+- tapOn:
+    id: "breed-search-input"
+- inputText: "Affenpinscher"
+- assertVisible: "Affenpinscher"
+- tapOn: "Affenpinscher"
+- assertVisible:
+    id: "overview-tab-panel"
+- tapOn:
+    id: "detail-tab-traits"
+- assertVisible:
+    id: "traits-tab-panel"
+- tapOn:
+    id: "detail-tab-gallery"
+- assertVisible:
+    id: "gallery-tab-panel"
+- assertVisible:
+    id: "image-attribution-card"
