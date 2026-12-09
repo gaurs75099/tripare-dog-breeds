@@ -11,6 +11,7 @@ import type {
 } from '../types/breed';
 import {
   INITIAL_FILTER_STATE,
+  type BreedSortOrder,
   type FilterState,
   type HypoallergenicFilter,
   type TraitFilterKey,
@@ -59,6 +60,7 @@ export interface BreedStoreState {
   toggleSizeBandFilter: (band: SizeBand) => void;
   toggleCoatFilter: (coat: CoatFilterOption) => void;
   setHypoallergenicFilter: (value: HypoallergenicFilter) => void;
+  setSortOrder: (sortOrder: BreedSortOrder) => void;
   setTraitThreshold: (key: TraitFilterKey, minScore: number | undefined) => void;
   setFilters: (filters: FilterState) => void;
   resetFilters: () => void;
@@ -258,6 +260,11 @@ export const useBreedStore = create<BreedStoreState>((set) => ({
   setHypoallergenicFilter: (hypoallergenic) =>
     set((state) => ({
       filters: { ...state.filters, hypoallergenic },
+    })),
+
+  setSortOrder: (sortOrder) =>
+    set((state) => ({
+      filters: { ...state.filters, sortOrder },
     })),
 
   setTraitThreshold: (key, minScore) =>

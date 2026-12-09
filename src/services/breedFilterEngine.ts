@@ -121,14 +121,20 @@ export function buildGroupedBreedList(
       bucket = { title: groupTitle, rows: [] };
       buckets.set(groupId, bucket);
     }
+    if (!bucket) {
+      bucket = { title: groupTitle, rows: [] };
+      buckets.set(groupId, bucket);
+    }
     bucket.rows.push({
       summary,
       matchedAlias: check.matchedAlias,
     });
   }
 
+  const sortDir = filters.sortOrder === 'desc' ? -1 : 1;
+
   const sortedGroupEntries = Array.from(buckets.entries()).sort(([, a], [, b]) =>
-    a.title < b.title ? -1 : a.title > b.title ? 1 : 0
+    a.title < b.title ? -sortDir : a.title > b.title ? sortDir : 0
   );
 
   const items: BreedSectionListItem[] = [];
@@ -137,9 +143,9 @@ export function buildGroupedBreedList(
   for (const [groupId, bucket] of sortedGroupEntries) {
     bucket.rows.sort((a, b) =>
       a.summary.name < b.summary.name
-        ? -1
+        ? -sortDir
         : a.summary.name > b.summary.name
-          ? 1
+          ? sortDir
           : 0
     );
 
@@ -176,6 +182,7 @@ export function countActiveFilters(filters: FilterState): number {
   count += filters.sizeBands.length;
   count += filters.coatOptions.length;
   if (filters.hypoallergenic !== 'any') count += 1;
+  if (filters.sortOrder === 'desc') count += 1;
   for (const key of TRAIT_FILTER_KEYS) {
     const val = filters.traitThresholds[key];
     if (val !== undefined && val > 1) {

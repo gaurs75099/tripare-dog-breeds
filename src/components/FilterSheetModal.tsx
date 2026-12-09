@@ -1,5 +1,5 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
-import React, { useEffect, useMemo, useState } from 'react';
+import Ionicons from "@expo/vector-icons/Ionicons";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Modal,
   Pressable,
@@ -8,23 +8,24 @@ import {
   Text,
   View,
   useWindowDimensions,
-} from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useAppTheme } from '../hooks/useAppTheme';
-import { matchesBreedFilters } from '../services/breedFilterEngine';
-import { RADII, SPACING } from '../theme/tokens';
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useAppTheme } from "../hooks/useAppTheme";
+import { matchesBreedFilters } from "../services/breedFilterEngine";
+import { RADII, SPACING } from "../theme/tokens";
 import type {
   BreedGroup,
   BreedListSummary,
   CoatFilterOption,
   SizeBand,
-} from '../types/breed';
+} from "../types/breed";
 import {
   INITIAL_FILTER_STATE,
+  type BreedSortOrder,
   type FilterState,
   type HypoallergenicFilter,
   type TraitFilterKey,
-} from '../types/filter';
+} from "../types/filter";
 
 interface FilterSheetModalProps {
   readonly visible: boolean;
@@ -35,38 +36,50 @@ interface FilterSheetModalProps {
   readonly onClose: () => void;
 }
 
-const SIZE_OPTIONS: readonly { value: SizeBand; label: string; hint: string }[] = [
-  { value: 'small', label: 'Small', hint: '< 10 kg' },
-  { value: 'medium', label: 'Medium', hint: '10–25 kg' },
-  { value: 'large', label: 'Large', hint: '25–45 kg' },
-  { value: 'giant', label: 'Giant', hint: '45+ kg' },
+const SIZE_OPTIONS: readonly {
+  value: SizeBand;
+  label: string;
+  hint: string;
+}[] = [
+  { value: "small", label: "Small", hint: "< 10 kg" },
+  { value: "medium", label: "Medium", hint: "10–25 kg" },
+  { value: "large", label: "Large", hint: "25–45 kg" },
+  { value: "giant", label: "Giant", hint: "45+ kg" },
 ];
 
 const COAT_OPTIONS: readonly { value: CoatFilterOption; label: string }[] = [
-  { value: 'short', label: 'Short' },
-  { value: 'medium', label: 'Medium' },
-  { value: 'long', label: 'Long' },
-  { value: 'wire', label: 'Wire' },
+  { value: "short", label: "Short" },
+  { value: "medium", label: "Medium" },
+  { value: "long", label: "Long" },
+  { value: "wire", label: "Wire" },
 ];
 
-const HYPO_OPTIONS: readonly { value: HypoallergenicFilter; label: string }[] = [
-  { value: 'any', label: 'Any' },
-  { value: 'yes', label: 'Yes' },
-  { value: 'no', label: 'No' },
+const HYPO_OPTIONS: readonly { value: HypoallergenicFilter; label: string }[] =
+  [
+    { value: "any", label: "Any" },
+    { value: "yes", label: "Yes" },
+    { value: "no", label: "No" },
+  ];
+
+const SORT_OPTIONS: readonly { value: BreedSortOrder; label: string }[] = [
+  { value: "asc", label: "A – Z" },
+  { value: "desc", label: "Z – A" },
 ];
 
 const TRAIT_OPTIONS: readonly { key: TraitFilterKey; label: string }[] = [
-  { key: 'goodWithChildren', label: 'Good with Children' },
-  { key: 'goodWithDogs', label: 'Good with Dogs' },
-  { key: 'goodWithStrangers', label: 'Good with Strangers' },
-  { key: 'apartmentFriendly', label: 'Apartment Friendly' },
-  { key: 'trainability', label: 'Trainability' },
+  { key: "goodWithChildren", label: "Good with Children" },
+  { key: "goodWithDogs", label: "Good with Dogs" },
+  { key: "goodWithStrangers", label: "Good with Strangers" },
+  { key: "apartmentFriendly", label: "Apartment Friendly" },
+  { key: "trainability", label: "Trainability" },
 ];
 
 const SCORE_STEPS: readonly number[] = [1, 2, 3, 4, 5];
 
 function toggleArrayItem<T>(list: readonly T[], value: T): readonly T[] {
-  return list.includes(value) ? list.filter((x) => x !== value) : [...list, value];
+  return list.includes(value)
+    ? list.filter((x) => x !== value)
+    : [...list, value];
 }
 
 export const FilterSheetModal: React.FC<FilterSheetModalProps> = ({
@@ -115,20 +128,27 @@ export const FilterSheetModal: React.FC<FilterSheetModalProps> = ({
             },
           ]}
         >
-          <View style={[styles.header, { borderBottomColor: colors.borderSubtle }]}>
+          <View
+            style={[styles.header, { borderBottomColor: colors.borderSubtle }]}
+          >
             <Text style={[styles.headerTitle, { color: colors.textPrimary }]}>
               Filter Breeds
             </Text>
             <View style={styles.headerActions}>
               <Pressable
                 onPress={() =>
-                  setDraft({ ...INITIAL_FILTER_STATE, searchQuery: draft.searchQuery })
+                  setDraft({
+                    ...INITIAL_FILTER_STATE,
+                    searchQuery: draft.searchQuery,
+                  })
                 }
                 style={styles.resetButton}
                 accessibilityRole="button"
                 accessibilityLabel="Reset all filter selections"
               >
-                <Text style={[styles.resetText, { color: colors.accent }]}>Reset</Text>
+                <Text style={[styles.resetText, { color: colors.accent }]}>
+                  Reset
+                </Text>
               </Pressable>
               <Pressable
                 onPress={onClose}
@@ -176,10 +196,14 @@ export const FilterSheetModal: React.FC<FilterSheetModalProps> = ({
                     <Text
                       style={[
                         styles.pillText,
-                        { color: selected ? colors.accentText : colors.textPrimary },
+                        {
+                          color: selected
+                            ? colors.accentText
+                            : colors.textPrimary,
+                        },
                       ]}
                     >
-                      {group.name.replace(' Group', '')}
+                      {group.name.replace(" Group", "")}
                     </Text>
                   </Pressable>
                 );
@@ -217,7 +241,11 @@ export const FilterSheetModal: React.FC<FilterSheetModalProps> = ({
                     <Text
                       style={[
                         styles.pillText,
-                        { color: selected ? colors.accentText : colors.textPrimary },
+                        {
+                          color: selected
+                            ? colors.accentText
+                            : colors.textPrimary,
+                        },
                       ]}
                     >
                       {opt.label} ({opt.hint})
@@ -240,7 +268,10 @@ export const FilterSheetModal: React.FC<FilterSheetModalProps> = ({
                     onPress={() =>
                       setDraft((prev) => ({
                         ...prev,
-                        coatOptions: toggleArrayItem(prev.coatOptions, opt.value),
+                        coatOptions: toggleArrayItem(
+                          prev.coatOptions,
+                          opt.value,
+                        ),
                       }))
                     }
                     style={[
@@ -258,7 +289,11 @@ export const FilterSheetModal: React.FC<FilterSheetModalProps> = ({
                     <Text
                       style={[
                         styles.pillText,
-                        { color: selected ? colors.accentText : colors.textPrimary },
+                        {
+                          color: selected
+                            ? colors.accentText
+                            : colors.textPrimary,
+                        },
                       ]}
                     >
                       {opt.label}
@@ -279,7 +314,10 @@ export const FilterSheetModal: React.FC<FilterSheetModalProps> = ({
                   <Pressable
                     key={opt.value}
                     onPress={() =>
-                      setDraft((prev) => ({ ...prev, hypoallergenic: opt.value }))
+                      setDraft((prev) => ({
+                        ...prev,
+                        hypoallergenic: opt.value,
+                      }))
                     }
                     style={[
                       styles.pill,
@@ -296,7 +334,55 @@ export const FilterSheetModal: React.FC<FilterSheetModalProps> = ({
                     <Text
                       style={[
                         styles.pillText,
-                        { color: selected ? colors.accentText : colors.textPrimary },
+                        {
+                          color: selected
+                            ? colors.accentText
+                            : colors.textPrimary,
+                        },
+                      ]}
+                    >
+                      {opt.label}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+            {/* Sort Order */}
+            <Text style={[styles.sectionLabel, { color: colors.textPrimary }]}>
+              Sort Order
+            </Text>
+            <View style={styles.chipGrid}>
+              {SORT_OPTIONS.map((opt) => {
+                const selected = draft.sortOrder === opt.value;
+                return (
+                  <Pressable
+                    key={opt.value}
+                    onPress={() =>
+                      setDraft((prev) => ({
+                        ...prev,
+                        sortOrder: opt.value,
+                      }))
+                    }
+                    style={[
+                      styles.pill,
+                      {
+                        backgroundColor: selected
+                          ? colors.accent
+                          : colors.surfaceMuted,
+                        borderColor: selected ? colors.accent : colors.border,
+                      },
+                    ]}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected }}
+                  >
+                    <Text
+                      style={[
+                        styles.pillText,
+                        {
+                          color: selected
+                            ? colors.accentText
+                            : colors.textPrimary,
+                        },
                       ]}
                     >
                       {opt.label}
@@ -321,7 +407,12 @@ export const FilterSheetModal: React.FC<FilterSheetModalProps> = ({
                       { borderBottomColor: colors.borderSubtle },
                     ]}
                   >
-                    <Text style={[styles.traitLabel, { color: colors.textSecondary }]}>
+                    <Text
+                      style={[
+                        styles.traitLabel,
+                        { color: colors.textSecondary },
+                      ]}
+                    >
                       {trait.label}
                     </Text>
                     <View style={styles.stepRow}>
@@ -347,11 +438,13 @@ export const FilterSheetModal: React.FC<FilterSheetModalProps> = ({
                                 backgroundColor: selected
                                   ? colors.accent
                                   : colors.surfaceMuted,
-                                borderColor: selected ? colors.accent : colors.border,
+                                borderColor: selected
+                                  ? colors.accent
+                                  : colors.border,
                               },
                             ]}
                             accessibilityRole="button"
-                            accessibilityLabel={`${trait.label} minimum ${score === 1 ? 'Any' : `${score} plus`}`}
+                            accessibilityLabel={`${trait.label} minimum ${score === 1 ? "Any" : `${score} plus`}`}
                           >
                             <Text
                               style={[
@@ -363,7 +456,7 @@ export const FilterSheetModal: React.FC<FilterSheetModalProps> = ({
                                 },
                               ]}
                             >
-                              {score === 1 ? 'Any' : `${score}+`}
+                              {score === 1 ? "Any" : `${score}+`}
                             </Text>
                           </Pressable>
                         );
@@ -375,7 +468,9 @@ export const FilterSheetModal: React.FC<FilterSheetModalProps> = ({
             </View>
           </ScrollView>
 
-          <View style={[styles.footer, { borderTopColor: colors.borderSubtle }]}>
+          <View
+            style={[styles.footer, { borderTopColor: colors.borderSubtle }]}
+          >
             <Pressable
               onPress={() => {
                 onApply(draft);
@@ -390,7 +485,7 @@ export const FilterSheetModal: React.FC<FilterSheetModalProps> = ({
               testID="apply-filters-button"
             >
               <Text style={[styles.applyText, { color: colors.accentText }]}>
-                Show {previewCount} {previewCount === 1 ? 'Breed' : 'Breeds'}
+                Show {previewCount} {previewCount === 1 ? "Breed" : "Breeds"}
               </Text>
             </Pressable>
           </View>
@@ -403,7 +498,7 @@ export const FilterSheetModal: React.FC<FilterSheetModalProps> = ({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    justifyContent: 'flex-end',
+    justifyContent: "flex-end",
   },
   dismissArea: {
     flex: 1,
@@ -411,39 +506,39 @@ const styles = StyleSheet.create({
   sheet: {
     borderTopLeftRadius: RADII.xl,
     borderTopRightRadius: RADII.xl,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
   header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     paddingHorizontal: SPACING.xl,
     paddingVertical: SPACING.md,
     borderBottomWidth: 1,
   },
   headerTitle: {
     fontSize: 18,
-    fontWeight: '800',
+    fontWeight: "800",
   },
   headerActions: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: SPACING.md,
   },
   resetButton: {
     minHeight: 36,
     paddingHorizontal: SPACING.sm,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
   resetText: {
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   closeButton: {
     width: 36,
     height: 36,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
   },
   scrollContent: {
     paddingHorizontal: SPACING.xl,
@@ -451,13 +546,13 @@ const styles = StyleSheet.create({
   },
   sectionLabel: {
     fontSize: 14,
-    fontWeight: '800',
+    fontWeight: "800",
     marginTop: SPACING.lg,
     marginBottom: SPACING.sm,
   },
   chipGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
     gap: SPACING.sm,
   },
   pill: {
@@ -466,11 +561,11 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
     borderRadius: RADII.pill,
     borderWidth: 1,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
   pillText: {
     fontSize: 13,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   traitsList: {
     gap: SPACING.sm,
@@ -482,10 +577,10 @@ const styles = StyleSheet.create({
   },
   traitLabel: {
     fontSize: 13.5,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   stepRow: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: SPACING.sm,
     marginTop: 4,
   },
@@ -494,12 +589,12 @@ const styles = StyleSheet.create({
     minHeight: 36,
     borderRadius: RADII.sm,
     borderWidth: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   stepText: {
     fontSize: 12.5,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   footer: {
     paddingHorizontal: SPACING.xl,
@@ -509,11 +604,11 @@ const styles = StyleSheet.create({
   applyBtn: {
     minHeight: 48,
     borderRadius: RADII.pill,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   applyText: {
     fontSize: 15.5,
-    fontWeight: '800',
+    fontWeight: "800",
   },
 });

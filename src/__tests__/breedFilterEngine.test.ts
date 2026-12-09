@@ -152,11 +152,28 @@ describe('breedFilterEngine', () => {
       sizeBands: ['medium'],
       coatOptions: ['long'],
       hypoallergenic: 'no',
+      sortOrder: 'asc',
       traitThresholds: { goodWithChildren: 5, trainability: 5 },
     };
     const res = buildGroupedBreedList(SUMMARIES, GROUPS, filters);
     expect(res.matchingCount).toBe(1);
     expect(res.items[1]?.id).toBe('4');
     expect(countActiveFilters(filters)).toBe(6);
+  });
+
+  it('sorts groups and breeds Z-A when sortOrder is desc', () => {
+    const filters: FilterState = { ...INITIAL_FILTER_STATE, sortOrder: 'desc' };
+    const res = buildGroupedBreedList(SUMMARIES, GROUPS, filters);
+    expect(res.items.map((i) => i.id)).toEqual([
+      'header:toy',
+      '1',
+      'header:terrier',
+      '3',
+      'header:herding',
+      '2',
+      '4',
+    ]);
+    expect(res.stickyHeaderIndices).toEqual([0, 2, 4]);
+    expect(countActiveFilters(filters)).toBe(1);
   });
 });

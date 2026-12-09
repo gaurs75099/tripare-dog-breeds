@@ -13,6 +13,7 @@ interface ActiveFilterChipsProps {
   readonly onRemoveSize: (band: SizeBand) => void;
   readonly onRemoveCoat: (coat: CoatFilterOption) => void;
   readonly onClearHypoallergenic: () => void;
+  readonly onResetSort: () => void;
   readonly onClearTrait: (key: TraitFilterKey) => void;
   readonly onResetAll: () => void;
 }
@@ -37,6 +38,7 @@ export const ActiveFilterChips: React.FC<ActiveFilterChipsProps> = React.memo(
     onRemoveSize,
     onRemoveCoat,
     onClearHypoallergenic,
+    onResetSort,
     onClearTrait,
     onResetAll,
   }) => {
@@ -77,6 +79,14 @@ export const ActiveFilterChips: React.FC<ActiveFilterChipsProps> = React.memo(
             ? 'Hypoallergenic: Yes'
             : 'Hypoallergenic: No',
         onPress: onClearHypoallergenic,
+      });
+    }
+
+    if (filters.sortOrder === 'desc') {
+      chips.push({
+        key: 'sort',
+        label: 'Sort: Z–A',
+        onPress: onResetSort,
       });
     }
 

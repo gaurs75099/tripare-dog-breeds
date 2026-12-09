@@ -11,12 +11,15 @@ export type TraitFilterKey = Extract<
 
 export type HypoallergenicFilter = 'any' | 'yes' | 'no';
 
+export type BreedSortOrder = 'asc' | 'desc';
+
 export interface FilterState {
   readonly searchQuery: string;
   readonly groupIds: readonly string[];
   readonly sizeBands: readonly SizeBand[];
   readonly coatOptions: readonly CoatFilterOption[];
   readonly hypoallergenic: HypoallergenicFilter;
+  readonly sortOrder: BreedSortOrder;
   readonly traitThresholds: Partial<Record<TraitFilterKey, number>>;
 }
 
@@ -26,6 +29,7 @@ export const INITIAL_FILTER_STATE: FilterState = {
   sizeBands: [],
   coatOptions: [],
   hypoallergenic: 'any',
+  sortOrder: 'asc',
   traitThresholds: {},
 };
 

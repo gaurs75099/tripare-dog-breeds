@@ -79,6 +79,7 @@ const BreedListContent: React.FC = () => {
   const toggleSizeBandFilter = useBreedStore((s) => s.toggleSizeBandFilter);
   const toggleCoatFilter = useBreedStore((s) => s.toggleCoatFilter);
   const setHypoallergenicFilter = useBreedStore((s) => s.setHypoallergenicFilter);
+  const setSortOrder = useBreedStore((s) => s.setSortOrder);
   const setTraitThreshold = useBreedStore((s) => s.setTraitThreshold);
   const setFilters = useBreedStore((s) => s.setFilters);
   const resetFilters = useBreedStore((s) => s.resetFilters);
@@ -263,9 +264,51 @@ const BreedListContent: React.FC = () => {
           onDismiss={dismissBanner}
         />
 
-        {/* Search + Filter Row */}
+        {/* Search + Sort + Filter Row */}
         <View style={styles.searchRow}>
           <SearchBar value={searchInput} onChangeText={setSearchInput} />
+          {/* <Pressable
+            onPress={() =>
+              setSortOrder(filters.sortOrder === 'asc' ? 'desc' : 'asc')
+            }
+            style={[
+              styles.sortBtn,
+              {
+                backgroundColor:
+                  filters.sortOrder === 'desc' ? colors.accent : colors.surface,
+                borderColor:
+                  filters.sortOrder === 'desc' ? colors.accent : colors.border,
+              },
+            ]}
+            accessibilityRole="button"
+            accessibilityLabel={`Sort breeds, currently ${
+              filters.sortOrder === 'asc' ? 'A to Z' : 'Z to A'
+            }`}
+            testID="sort-toggle-button"
+          >
+            <Ionicons
+              name="swap-vertical-outline"
+              size={16}
+              color={
+                filters.sortOrder === 'desc'
+                  ? colors.accentText
+                  : colors.textPrimary
+              }
+            />
+            <Text
+              style={[
+                styles.sortBtnText,
+                {
+                  color:
+                    filters.sortOrder === 'desc'
+                      ? colors.accentText
+                      : colors.textPrimary,
+                },
+              ]}
+            >
+              {filters.sortOrder === 'asc' ? 'A–Z' : 'Z–A'}
+            </Text>
+          </Pressable> */}
           <Pressable
             onPress={() => setFilterModalOpen(true)}
             style={[
@@ -308,6 +351,7 @@ const BreedListContent: React.FC = () => {
           onRemoveSize={toggleSizeBandFilter}
           onRemoveCoat={toggleCoatFilter}
           onClearHypoallergenic={() => setHypoallergenicFilter('any')}
+          onResetSort={() => setSortOrder('asc')}
           onClearTrait={(k) => setTraitThreshold(k, undefined)}
           onResetAll={handleResetAll}
         />
@@ -446,6 +490,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACING.lg,
     marginBottom: SPACING.sm,
     gap: SPACING.sm,
+  },
+  sortBtn: {
+    minWidth: 58,
+    height: 44,
+    paddingHorizontal: SPACING.sm,
+    borderRadius: RADII.md,
+    borderWidth: 1,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 4,
+  },
+  sortBtnText: {
+    fontSize: 12.5,
+    fontWeight: '700',
   },
   filterBtn: {
     minWidth: 44,
